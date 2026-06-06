@@ -1,0 +1,395 @@
+/*
+ * LOCKED RESUME TEMPLATE STYLES — matched to TrishaHalder_Resume.pdf.
+ *
+ * Typography and colours were extracted directly from the source PDF
+ * (Lora + Poppins, exact hex values). The admin panel may only change text
+ * content — never these styles.
+ */
+
+.rz-page {
+  --rz-page-width: 794px;
+  --rz-page-min-height: 1123px;
+
+  /* Exact colours from the source PDF. */
+  /** Terracotta for rules, bars, and filled shapes (source PDF #bf6649). */
+  --rz-accent: #bf6649;
+  /** Terracotta for section titles, bullets, dashes, tagline dots (source PDF #c0664a). */
+  --rz-accent-text: #c0664a;
+  /** Sage green for Company · Location lines and certification titles (source PDF #5a7a5d). */
+  --rz-green: #5a7a5d;
+  --rz-header-bg: #1c1c1d;
+  --rz-header-text: #ffffff;
+  --rz-header-title: #ddd0c4;
+  --rz-header-muted: #a89888;
+  --rz-ink: #1c1c1e;
+  --rz-text: #1c1c1e;
+  --rz-muted: #8a8580;
+  --rz-sidebar-bg: #ede6db;
+  --rz-page-bg: #f9f8f4;
+  --rz-sidebar-rule: #d4cabf;
+  /**
+   * Terracotta rule under main-column section titles (PROFILE, EXPERIENCE, EDUCATION).
+   * Source PDF stroke width: 1.0 pt (~1.33 px at 96 dpi) — use 1 px.
+   */
+  --rz-main-section-rule-width: 1px;
+  /**
+   * Tan rule under sidebar section titles (CONTACT, SKILLS, TOOLS, CERTIFICATION).
+   * Source PDF stroke width: 0.5 pt (~0.67 px at 96 dpi) — use hairline 1 px in CSS.
+   */
+  --rz-sidebar-section-rule-width: 1px;
+
+  /* Source PDF fonts: Lora (serif) + Poppins (sans). */
+  --rz-serif: "Lora", Georgia, "Times New Roman", serif;
+  --rz-sans: "Poppins", "Inter", system-ui, sans-serif;
+
+  width: var(--rz-page-width);
+  min-height: var(--rz-page-min-height);
+  background: var(--rz-page-bg);
+  color: var(--rz-text);
+  position: relative;
+  box-sizing: border-box;
+  font-family: var(--rz-serif);
+  box-shadow: 0 10px 40px rgba(34, 28, 22, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rz-page *,
+.rz-page *::before,
+.rz-page *::after {
+  box-sizing: border-box;
+}
+
+.rz-header {
+  position: relative;
+  background: var(--rz-header-bg);
+  padding: 26px 44px 22px 50px;
+  flex-shrink: 0;
+}
+
+/**
+ * Left terracotta stripe on the header band (source PDF: 4.5 pt wide #bf6649).
+ */
+.rz-header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: var(--rz-accent);
+}
+
+/* Name — Lora Regular 27 pt, white. */
+.rz-name {
+  margin: 0;
+  font-family: var(--rz-serif);
+  font-weight: 400;
+  font-size: 36px;
+  letter-spacing: 0.2px;
+  color: var(--rz-header-text);
+  line-height: 1.05;
+}
+
+/* Headline — Poppins Light 12 pt, warm off-white, terracotta underline. */
+.rz-title {
+  display: inline-block;
+  margin-top: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1.2px solid var(--rz-accent);
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 16px;
+  letter-spacing: 0.3px;
+  color: var(--rz-header-title);
+}
+
+/* Tagline — Poppins Light 7.8 pt. */
+.rz-tagline {
+  margin-top: 14px;
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 10.4px;
+  letter-spacing: 0.4px;
+  color: var(--rz-header-muted);
+}
+
+.rz-tagline-item:not(:last-child)::after {
+  content: "·";
+  margin: 0 8px;
+  color: var(--rz-accent-text);
+}
+
+.rz-header-rule {
+  /* Source PDF filled bar height: 1.5 pt */
+  height: 1.5px;
+  background: var(--rz-accent);
+  flex-shrink: 0;
+}
+
+.rz-body {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 29% 71%;
+  align-items: stretch;
+  min-height: calc(var(--rz-page-min-height) - 1.5px - 120px);
+}
+
+/**
+ * Vertical sidebar divider (source PDF: 0.5 pt #d4cabf below the header rule).
+ */
+.rz-body::after {
+  content: "";
+  position: absolute;
+  left: 29%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--rz-sidebar-rule);
+  pointer-events: none;
+}
+
+.rz-sidebar {
+  background: var(--rz-sidebar-bg);
+  padding: 22px 20px 40px;
+  min-height: 100%;
+}
+
+.rz-main {
+  background: var(--rz-page-bg);
+  padding: 22px 28px 40px 24px;
+}
+
+.rz-section {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+
+.rz-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Section headings — Poppins Bold, terracotta text, all-caps. */
+.rz-section-title {
+  margin: 0 0 10px;
+  padding-bottom: 8px;
+  font-family: var(--rz-sans);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--rz-accent-text);
+}
+
+.rz-sidebar .rz-section-title {
+  font-size: 9.1px; /* 6.8 pt in source PDF sidebar */
+  /*
+   * Thin tan rule directly UNDER the title (CONTACT, SKILLS, …) — matches
+   * TrishaHalder_Resume.pdf sidebar dividers (#d4cabf).
+   */
+  border-bottom: var(--rz-sidebar-section-rule-width) solid var(--rz-sidebar-rule);
+}
+
+.rz-main .rz-section-title {
+  font-size: 9.6px; /* 7.2 pt in source PDF main column */
+  /*
+   * Thicker terracotta rule directly UNDER the title (PROFILE, EXPERIENCE, …)
+   * — matches TrishaHalder_Resume.pdf main-column dividers (#bf6649).
+   */
+  border-bottom: var(--rz-main-section-rule-width) solid var(--rz-accent);
+}
+
+/* Contact — Poppins Regular 7.8 pt. */
+.rz-contact {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--rz-sans);
+  font-weight: 400;
+  font-size: 10.4px;
+  line-height: 1.55;
+  color: var(--rz-text);
+}
+
+.rz-contact li {
+  margin-bottom: 3px;
+  word-break: break-word;
+}
+
+.rz-contact-muted {
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 10px;
+  color: var(--rz-muted);
+}
+
+/* Skills / tools — Poppins Regular 7.8 pt, terracotta dashes. */
+.rz-dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-family: var(--rz-sans);
+  font-weight: 400;
+  font-size: 10.4px;
+  line-height: 1.65;
+  color: var(--rz-text);
+}
+
+.rz-dash-list li {
+  position: relative;
+  padding-left: 13px;
+}
+
+.rz-dash-list li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  font-family: var(--rz-sans);
+  font-weight: 400;
+  font-size: 10.4px;
+  color: var(--rz-accent-text);
+}
+
+.rz-cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rz-cert-list li {
+  margin-bottom: 6px;
+}
+
+/* Certification title — Lora Italic 8.2 pt, sage green (source PDF rgb(90, 122, 93)). */
+.rz-cert-title {
+  display: block;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 10.9px;
+  color: rgb(90, 122, 93);
+  -webkit-text-fill-color: rgb(90, 122, 93);
+  font-synthesis: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Certification issuer — Poppins Light 7.5 pt. */
+.rz-cert-issuer {
+  display: block;
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 10px;
+  color: var(--rz-muted);
+}
+
+/* Profile — Lora Regular 9.4 pt. */
+.rz-profile {
+  margin: 0;
+  font-family: var(--rz-serif);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.55;
+  text-align: justify;
+  color: var(--rz-text);
+}
+
+.rz-entry {
+  margin-bottom: 14px;
+}
+
+.rz-entry:last-child {
+  margin-bottom: 0;
+}
+
+.rz-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+/*
+ * Experience role — Poppins Medium 10.2 pt, dark ink (#1c1c1e).
+ * NOT green; NOT serif (exact PDF spec).
+ */
+.rz-entry-role {
+  font-family: var(--rz-sans);
+  font-weight: 500;
+  font-size: 13.6px;
+  color: var(--rz-ink);
+}
+
+/* Education institution — Poppins Medium 9.5 pt, dark ink. */
+.rz-entry-institution {
+  font-family: var(--rz-sans);
+  font-weight: 500;
+  font-size: 12.7px;
+  color: var(--rz-ink);
+}
+
+/* Dates — Poppins Light 8.2 pt. */
+.rz-entry-date {
+  flex-shrink: 0;
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 10.9px;
+  color: var(--rz-muted);
+  white-space: nowrap;
+}
+
+/*
+ * Company · Location — Lora Italic 9 pt, sage green (source PDF rgb(90, 122, 93)).
+ * RGB + -webkit-text-fill-color keeps preview and PDF export colour-accurate.
+ */
+.rz-entry-company {
+  margin-top: 2px;
+  font-family: "Lora", Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 12px;
+  color: rgb(90, 122, 93);
+  -webkit-text-fill-color: rgb(90, 122, 93);
+  font-synthesis: none;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* Bullet text — Poppins Light 8.5 pt; bullets terracotta. */
+.rz-bullets {
+  list-style: none;
+  margin: 5px 0 0;
+  padding: 0;
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 11.3px;
+  line-height: 1.5;
+  color: var(--rz-text);
+}
+
+.rz-bullets li {
+  position: relative;
+  padding-left: 14px;
+  margin-bottom: 2px;
+}
+
+.rz-bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 1px;
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 12px;
+  color: var(--rz-accent-text);
+}
+
+/* Degree line — Poppins Light 8.4 pt, muted (not italic). */
+.rz-edu-degree {
+  margin-top: 2px;
+  font-family: var(--rz-sans);
+  font-weight: 300;
+  font-size: 11.2px;
+  color: var(--rz-muted);
+}

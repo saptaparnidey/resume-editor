@@ -1,0 +1,7 @@
+node_modules/
+client/dist/
+logs/
+server/data/
+.vite/
+.DS_Store
+*.log

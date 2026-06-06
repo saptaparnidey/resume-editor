@@ -1,0 +1,14 @@
+{
+  "name": "resume-editor-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express API that persists resume content (draft + published) and serves the built admin panel.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
